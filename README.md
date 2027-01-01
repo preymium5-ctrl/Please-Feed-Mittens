@@ -1,6 +1,6 @@
 # Please Feed Mittens
 
-A first-person horror game for the browser, set in an old Filipino house. You are the cat sitter.
+A first-person horror game for the browser, set in an old Filipino house. You are Father Sam, and the family has sent for a priest.
 There are six cats in this house. You count seven.
 
 **Play it here: https://please-feed-mittens.vercel.app**
