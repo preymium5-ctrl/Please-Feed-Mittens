@@ -11,7 +11,7 @@ OUT = Path(__file__).parent.parent/'public/voice'; A, B = 'fil-PH-AngeloNeural',
 #          voice size  pitch(Hz) speed%
 CAST = dict(ronnie=(A,.88,-6,2), roberto=(A,.94,6,4), michael=(A,1.05,14,4), radio=(A,1.0,0,8), tesia=(B,.97,-6,2), lisa=(B,1.05,10,2), randy=(B,1.15,26,2), nena=(B,.89,-14,6), lola=(B,.84,-22,-10), it=(A,.74,-28,-22))
 #          ElevenLabs actors: only a small change of size, so the acting stays as it was
-SIZE = dict(ronnie=.97, tesia=.98, lisa=1.03, randy=1.10, nena=.94, lola=.88, it=.88); TAKE = {}
+SIZE = dict(ronnie=.97, tesia=.98, lisa=1.03, randy=1.10, nena=.94, lola=.88, it=.88); TAKE = dict(d3a=2, t5_lisa1=2, d6a=2)
 def takes(i): return [f for v in ('v1', 'v2') if (f := Path(__file__).parent/'eleven'/v/f'{i}.wav').exists()]
 def voice(x):                                       # pitch in Hz and how much of it is voiced (a whisper is not)
     y = x[::4]; sr = SR/4; n = int(sr*.04); lv = np.sqrt((y*y).mean())*.5; p = []; k = 0

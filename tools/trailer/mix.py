@@ -23,7 +23,8 @@ def bp(x, a, b): return sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), 
 def tt(d): return np.arange(int(round(d, 4) * SR)) / SR
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 # ---- the game's own sounds ----
-t00 = time.time(); SAY = lines(); need = {ROOT / 'public/sounds/ir.ogg'} | {ROOT / f'public/voice/{i}.ogg' for _, i, *_u in SAY} | {NAR / f'{i}.wav' for _, i in TALE}
+spoken = lambda i: f if (f := Path(__file__).parent / f'voice/{i}.ogg').exists() else ROOT / f'public/voice/{i}.ogg'      # lines the game has re-recorded since the trailer was filmed
+t00 = time.time(); SAY = lines(); need = {ROOT / 'public/sounds/ir.ogg'} | {spoken(i) for _, i, *_u in SAY} | {NAR / f'{i}.wav' for _, i in TALE}
 for _, q, *_r in CUT:
     f = ROOT / f'art/trailer/shots/{q}.json'
     if q and f.exists(): need |= {ROOT / f"public/sounds/{e.get('f') or e['hold']}.ogg" for e in json.loads(f.read_text())['ev'] if not (e.get('f') or e['hold']).startswith('v_')}
@@ -52,7 +53,7 @@ def fx(t, n, g=1., dur=None, wet=0., pan=0., at=0., a=.003, b=.08): x = S(n)[int
 # ---- voices ----
 even = lambda x: x / (np.sqrt(np.mean(x[np.abs(x).max(1) > .02] ** 2)) + 1e-9) * .16
 for t, i, n, *k in SAY:
-    k = k[0] if k else 0; t += k; x = even(fades(load(ROOT / f'public/voice/{i}.ogg')[int(k * SR):int(n * SR)], .004, .06))
+    k = k[0] if k else 0; t += k; x = even(fades(load(spoken(i))[int(k * SR):int(n * SR)], .004, .06))
     if i == 'i_seek': x = lp(x, 1500) * 1.3                        # from the room, through the door of the wardrobe
     if i == 'f6a': x = x + lp(np.roll(x, 900, 0), 700) * .7
     put('vox', t, x, dict(k2b=1.5, t4_lisa1=1.1, f6a=1.35, x_run3=1.3, i_sam=1.25).get(i, 1.0), 0, dict(f6a=.5, i_seek=.5, i_sam=.06, t4_lisa1=.07).get(i, .10))

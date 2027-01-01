@@ -4,7 +4,7 @@ export const OPENING = [
   ['San Roque', 'For a month, something has walked on the ceiling of the old house by the balete tree.'],
   ['', 'The family did not call the police. They called their priest.'],
   ['', 'Father Anselmo went first. That was three weeks ago. He did not come home.'],
-  ['', 'Now they have asked for you. You baptised the youngest one. They still call you Sam.'],
+  ['', 'Now they have asked for you, Father. You are the last priest left in San Roque.'],
 ];
 export const DAYS = [null,
   ['Monday. The family asked for a priest.', 'Seven cats. Lisa remembers six.'],

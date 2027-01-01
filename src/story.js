@@ -9,8 +9,6 @@ import { Survive } from './survive.js';
 const $ = s => document.querySelector(s), R = Math.random, pick = a => a[Math.floor(R() * a.length)], RAD = Math.PI / 180;
 const DAY = 420, NIGHT = [0, 235, 235, 235, 235, 235, 215, 215], LAST = { randy: 2, ronnie: 3, roberto: 4, tesia: 5, michael: 5, lisa: 6 }, BED = { tesia: 'master', ronnie: 'master', michael: 'guest', lisa: 'granny', randy: 'child', roberto: 'storage' };
 const NAMES = { guest: 'Michael’s room', granny: 'Lisa’s room', child: 'Randy’s room', master: 'Ronnie and Tesia’s room' };
-// lines that belong to the old story, and one that is said a day later
-const CUT = ['d1f', 't1_tesia2', 't2_randy1', 't2_randy2', 'd2c', 'd2d', 'r_tesia', 'r_ronnie', 'r_randy', 'p5a', 'z_radio'];
 // rooms to bless and where Father Anselmo's pages lie: x, z, floor
 const BLESS = { 1: [[10.95, 12.4, 0, 'the hallway'], [3.7, 4.1, 0, 'the kitchen'], [4.7, 14.0, 0, 'the living room']], 4: [[10.9, 11.6, 1, 'the landing'], [3.6, 7.1, 1, 'the upstairs corridor'], [20.4, 7.1, 1, 'the east corridor']], 6: [[21.3, 12.9, 1, 'Lisa’s door']] }, LEAF = { 2: [6.6, 9.6, 0, 'the library'], 3: [16.4, 10.4, 1, 'the sewing room'], 4: [17.6, 11.8, 0, 'the study'], 5: [14.4, 15.4, 0, 'the dining room'], 6: [22.6, 5.2, 0, 'the games room'], 7: [3.9, 4.9, 1, 'your own room'] };
 // where everyone spends the morning and the afternoon: x, z, floor, facing (degrees, 0 is south), what they do
@@ -24,7 +22,7 @@ const POSTS = {
 const SCRUB = { 4: [[12.6, 7.0, 1], [14.8, 7.3, 1], [17.0, 6.9, 1]], 5: [[11.9, 10.5, 0], [11.3, 11.7, 0], [12.2, 9.3, 0]] }, SEARCH = { 3: ['games', 'conserv', 'laundry', 'granny', 'dust', 'drawing'] }, LAMPS = ['gallery', 'dining', 'upcorr', 'eastup', 'eastgal'];
 export class Story {
   constructor(o) {
-    Object.assign(this, o); this.jobs = []; this.tasks = []; this.T = 0; this.phase = 'menu'; this.h = 7; this.items = {}; this.bullets = 0; this.held = null; this.bag = null; this.next = 40; this.recent = []; this.swing = 0; this.fade = 1; this.fadeTo = 0; this.fadeK = 1.2; this.eye = this.me.eye_; this.things = []; this.blurT = 0; this.stains = []; this.pages = 0; this.reader = new Reader(); this.reader.onTurn = () => this.snd.play('rustle', { vol: .6, rate: 1.3 }); if (this.voice.man.t1_randy2) { this.voice.man.t2_randy1 = this.voice.man.t1_randy2; } for (const k of CUT) if (k !== 't2_randy1') delete this.voice.man[k];
+    Object.assign(this, o); this.jobs = []; this.tasks = []; this.T = 0; this.phase = 'menu'; this.h = 7; this.items = {}; this.bullets = 0; this.held = null; this.bag = null; this.next = 40; this.recent = []; this.swing = 0; this.fade = 1; this.fadeTo = 0; this.fadeK = 1.2; this.eye = this.me.eye_; this.things = []; this.blurT = 0; this.stains = []; this.pages = 0; this.reader = new Reader(); this.reader.onTurn = () => this.snd.play('rustle', { vol: .6, rate: 1.3 });
     for (const r of this.house.info.rooms) r.name = NAMES[r.id] ?? r.name; const spot = this.spot = n => { const s = this.house.info.spots.find(q => q[0] === n); return v(s[2], s[3], s[4]); }; this.phoneAt = spot('phone'); this.tv = spot('tv'); this._props(); this._things(); this._hooks(); this._ways(); this.kit = new Survive(this); this.names = Object.keys(LAST);
   }
   // ---- objects ----

@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from scipy.fft import dct
 ROOT = Path(__file__).resolve().parents[1]; VO = ROOT / 'public/voice'; SR = 16000; HOP = 160; WIN = 400
-WORDS = dict(mga='m a N a', ng='n a N', randy='r a n d i', ronnie='r o n i', michael='m a y k e l', tesia='t e s y a', nene='n e n e', boy='b o y', signal='s i g n a l', basketball='b a s k e t b o l', bat='b a t', drowing='d r o w i N', hello='h e l o', ma='m a', maam='m a m', litrato='l i t r a t o', barangay='b a r a N g a y', kwarto='k w a r t o', ring='r i N', diyos='d y o s', diyan='d y a n', siya='s y a', niya='n y a', ayon='a y o n', nenas='n e n a s', sam='s a m', o='o')
+WORDS = dict(father='f a d e r', mga='m a N a', ng='n a N', randy='r a n d i', ronnie='r o n i', michael='m a y k e l', tesia='t e s y a', nene='n e n e', boy='b o y', signal='s i g n a l', basketball='b a s k e t b o l', bat='b a t', drowing='d r o w i N', hello='h e l o', ma='m a', maam='m a m', litrato='l i t r a t o', barangay='b a r a N g a y', kwarto='k w a r t o', ring='r i N', diyos='d y o s', diyan='d y a n', siya='s y a', niya='n y a', ayon='a y o n', nenas='n e n a s', sam='s a m', o='o')
 SHAPE = dict(a=1, e=2, i=3, y=3, o=4, u=5, w=5, m=6, b=6, p=6, f=7, v=7, s=8, C=8, t=9, d=9, n=9, l=9, r=9, k=10, g=10, N=10, h=10, sil=0)
 def sounds(text):
     out = []
