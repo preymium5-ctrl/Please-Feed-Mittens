@@ -1,17 +1,17 @@
-"""The picture Facebook, Messenger and others show when somebody shares the game's address: her head turned round, hell open behind her, six pairs of eyes in the dark, the game's logo, the tag line.
+"""The picture Facebook, Messenger and others show when somebody shares the game's address: she looks at you over her shoulder, hell open behind her, six pairs of eyes in the dark, the game's logo, the tag line.
 python tools/share_picture.py -> public/share.jpg (1200 x 630)          needs art/trailer/shots (not in the public repo); the still is filmed with await still_('poster', 1.2, true, 64), see tests/trailer.js
-Facebook keeps a picture by its address: after a change, raise the number in og:image (share.jpg?v=2) in index.html."""
+Facebook keeps a picture by its address: after a change, raise the number in og:image (share.jpg?v=3) in index.html."""
 import cv2, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[1]; W, H = 1200, 630; SHOTS = ROOT / 'art/trailer/shots'
 x = Image.open(SHOTS / 'poster.png').convert('RGB'); w = x.width; h = round(w * H / W); im = np.asarray(x.crop((0, 6, w, 6 + h)).resize((W, H), Image.LANCZOS))
-m = np.zeros((H, W), np.uint8); m[0:16, 926:964] = 255; m[274:292, 922:968] = 255; im = cv2.inpaint(im.copy(), m, 4, cv2.INPAINT_TELEA).astype(float) / 255          # two ends of thorns that stick out from behind her
+m = np.zeros((H, W), np.uint8); m[2:32, 888:938] = 255; m[290:312, 886:938] = 255; im = cv2.inpaint(im.copy(), m, 4, cv2.INPAINT_TELEA).astype(float) / 255          # two ends of thorns that stick out from behind her
 im = im ** .88 * 1.08; X, Y = np.meshgrid(np.linspace(0, 1, W), np.linspace(0, 1, H)); s = lambda a, b, v: (lambda k: k * k * (3 - 2 * k))(np.clip((v - a) / (b - a), 0, 1))
-im *= (1 - .80 * s(.62, .30, X) * s(.42, .86, Y))[:, :, None] * (1 - .35 * s(.10, .0, X))[:, :, None] * (1 - .42 * s(.45, 1., Y) * s(.30, .45, X) * s(.80, .66, X))[:, :, None]
+im *= (1 - .80 * s(.62, .30, X) * s(.42, .86, Y))[:, :, None] * (1 - .35 * s(.10, .0, X))[:, :, None] * (1 - .42 * s(.45, 1., Y) * s(.28, .38, X) * s(.58, .48, X))[:, :, None]
 # the six: nothing of them is seen but their eyes. x, y, size, how the head is held, how bright
 Z = 4; eyes = np.zeros((H, W, 3))
-for ex, ey, r, a, k in [(1046, 46, 7.5, -8, .55), (1142, 92, 10, 6, .80), (1094, 226, 12.5, -5, 1.0), (1168, 318, 8, 12, .60), (1098, 420, 10.5, 4, .85), (1160, 536, 9, -10, .65)]:
+for ex, ey, r, a, k in [(982, 52, 8, -8, .60), (1112, 46, 10.5, 6, .85), (978, 236, 9, 5, .70), (1092, 264, 13, -5, 1.0), (1170, 200, 7.5, 10, .55), (1138, 590, 10, -6, .75)]:
     n = int(r * 9); t = Image.new('L', (2 * n * Z, 2 * n * Z)); d = ImageDraw.Draw(t); u = np.linspace(-1, 1, 41)
     for m in (-1, 1):
         cx, cy = n * Z + m * r * 1.62 * Z, n * Z; up = .78 * (1 - np.abs(u) ** 2.1); lo = .62 * (1 - np.abs(u) ** 1.7); slant = -.20 * m * u
