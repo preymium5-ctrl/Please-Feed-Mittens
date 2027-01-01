@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.claude/
+__pycache__/
+*.blend1
+# kept on the author's computer: working art, trailer films and raw voice recordings (several GB; not needed to play or build the game)
+art/
+tools/eleven/
+tools/voice_microsoft/

@@ -1,0 +1,2 @@
+// one call to get ready for filming
+export default async function () { for (let i = 0; i < 100 && !window.__g; i++) await new Promise(r => setTimeout(r, 500)); await import('/tests/view.js'); await import('/tests/caught.js'); await import('/tests/hide.js'); await ready(); __g.quality('very', false); await import('/tests/trailer.js'); const s = document.createElement('style'); s.textContent = '#menu,#hud,#gate{display:none!important}#sh{width:100%!important}'; document.head.append(s); window.__ok = true; }
