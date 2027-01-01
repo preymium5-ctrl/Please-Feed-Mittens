@@ -180,9 +180,7 @@ for x in (2.5, 3.55):
     with floor('kitchen', x, 3.52, 185 if x < 3 else 172): box(.34, .04, .34, 0, .62, 0, 'wood', '7a5236', .018, 3); hit(.36,.66,.36); [tube([(sx*.13,.62,sz*.13),(sx*.18,0,sz*.18)], .015, 'wood', '7a5236') for sx in (-1,1) for sz in (-1,1)]; [box(.30,.016,.016,0,.22,sz*.165,'wood','7a5236',.004) for sz in (-1,1)]
 with wall('kitchen', 'S', 1.9, .15): shelf(1.9, 1.95, .30, 5, '7a5236', None); K.room = 'kitchen'; [fill_shelf(k, 1.8, .33, .25, .06+(1.95-.06-.025)*i/5+.025) for i, k in enumerate(('boxes','cans','jars','cans','jars'))]; spot('pantry', 0, 1.1, .1)
 with wall('kitchen', 'W', 4.75, .24): box(.62, .012, .42, 0, 0, 0, 'fabric', '5a4a3a', .005, skip='b'); [(lambda x: (K.at(x, .012, 0).__enter__(), cat_bowl()))(x) for x in ()]
-for x, z in ((.33, 4.62), (.33, 4.90)):
-    with floor('kitchen', x, z): 
-        with at(y=.012, k=1.35): cat_bowl()
+# the seven bowls are the game's own (src/story.js), because they can be filled: none is built here
 K.room = 'kitchen'
 with floor('kitchen', .33, 4.62): spot('bowl', 0, .05, 0)
 with floor('kitchen', 6.86, 3.2): lathe([(0,0),(.16,0),(.17,.52),(.175,.54),(.165,.58),(.09,.66),(0,.67)], 0, 0, 0, 'steel', '8d9088', 26); hit(.36,.7,.36)
