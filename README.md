@@ -3,6 +3,8 @@
 A first-person horror game for the browser, set in an old Filipino house. You are the cat sitter.
 There are six cats in this house. You count seven.
 
+**Play it here: https://please-feed-mittens.vercel.app**
+
 **Warning:** blood, gore, screaming and sudden scares. Best played with headphones, on a computer with a mouse and keyboard.
 
 ## Play on your own computer
